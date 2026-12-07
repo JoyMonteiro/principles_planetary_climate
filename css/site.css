@@ -1,0 +1,68 @@
+:root {
+  --bg: #fdfdfb;
+  --text: #1d2327;
+  --muted: #6b7378;
+  --rule: #e3e6e8;
+  --accent: #0b5d7a;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181b;
+    --text: #e4e7e9;
+    --muted: #8d969c;
+    --rule: #2a3135;
+    --accent: #6cc3e0;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 3.5rem 1rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--sans);
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
+h1 { font-size: 2.2rem; margin: 0; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+
+.subtitle { margin: .5rem 0 0; color: var(--muted); }
+header { margin-bottom: 2rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Lecture list: the bold title sits on its own line; date and summary below. */
+ol.lectures { padding-left: 2.2rem; }
+ol.lectures li { margin-bottom: 1.1rem; }
+ol.lectures li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+ol.lectures strong { display: block; font-weight: 600; }
+ol.lectures strong a { text-decoration: none; }
+ol.lectures strong a:hover { text-decoration: underline; }
+ol.lectures em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* A lecture without a link is upcoming: grey it out. */
+ol.lectures li:not(:has(a)) { color: var(--muted); }
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .9rem;
+}
+footer p { margin: .25rem 0; }
+
+/* Lecture notes */
+h3 { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.25rem; font-size: .95rem; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { border-bottom-color: var(--muted); font-weight: 600; }
+
+main img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto .5rem; border-radius: 8px; }
+.caption { margin-top: 0; font-size: .9rem; color: var(--muted); }

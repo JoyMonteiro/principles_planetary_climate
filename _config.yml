@@ -1,1 +1,8 @@
-theme: jekyll-theme-midnight
+# Plain Jekyll, no theme: the look comes from _layouts/default.html and css/site.css,
+# copied from the Intro to Climate Science site so the two courses match.
+title: Principles of Planetary Climate
+baseurl: /principles_planetary_climate
+theme: null
+markdown: kramdown
+exclude:
+  - RELEASE.md
